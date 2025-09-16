@@ -1,0 +1,113 @@
+{
+  "corporates": [
+    {
+      "id": 1,
+      "name": "Redline Inc",
+      "email": "info@redline.com",
+      "phone": "111-222-3333",
+      "address": "100 Corporate Blvd",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10001"
+    },
+    {
+      "id": 2,
+      "name": "Morning Pride Co",
+      "email": "contact@morningpride.com",
+      "phone": "222-333-4444",
+      "address": "200 Industry Rd",
+      "city": "Boston",
+      "state": "MA",
+      "zip_code": "02108"
+    },
+    {
+      "id": 3,
+      "name": "FireTech Group",
+      "email": "hello@firetech.com",
+      "phone": "333-444-5555",
+      "address": "300 Safety Ln",
+      "city": "Chicago",
+      "state": "IL",
+      "zip_code": "60601"
+    }
+  ],
+  "franchise": [
+    {
+      "id": 1,
+      "corporate_id": 1,
+      "franchise_name": "Redline North",
+      "franchise_email": "north@redline.com",
+      "franchise_phone": "123-456-7890",
+      "address": "123 Fire St",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10001"
+    },
+    {
+      "id": 2,
+      "corporate_id": 1,
+      "franchise_name": "Redline South",
+      "franchise_email": "south@redline.com",
+      "franchise_phone": "234-567-8901",
+      "address": "456 Flame Ave",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30301"
+    },
+    {
+      "id": 3,
+      "corporate_id": 2,
+      "franchise_name": "Redline East",
+      "franchise_email": "east@redline.com",
+      "franchise_phone": "345-678-9012",
+      "address": "789 Blaze Blvd",
+      "city": "Boston",
+      "state": "MA",
+      "zip_code": "02108"
+    },
+    {
+      "id": 4,
+      "corporate_id": 2,
+      "franchise_name": "Redline West",
+      "franchise_email": "west@redline.com",
+      "franchise_phone": "456-789-0123",
+      "address": "321 Ember Rd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90001"
+    },
+    {
+      "id": 5,
+      "corporate_id": 3,
+      "franchise_name": "Redline Central",
+      "franchise_email": "central@redline.com",
+      "franchise_phone": "567-890-1234",
+      "address": "654 Heat Ln",
+      "city": "Chicago",
+      "state": "IL",
+      "zip_code": "60601"
+    },
+    {
+      "id": 6,
+      "corporate_id": 3,
+      "franchise_name": "Redline Coastal",
+      "franchise_email": "coastal@redline.com",
+      "franchise_phone": "678-901-2345",
+      "address": "987 Spark Dr",
+      "city": "Miami",
+      "state": "FL",
+      "zip_code": "33101"
+    },
+    {
+      "id": "1f99",
+      "corporate_id": 1,
+      "franchise_name": "Redline-Fran",
+      "franchise_email": "redline@gmail.com",
+      "franchise_phone": "1234790",
+      "address": "12347890",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90001"
+    }
+  ]
+}

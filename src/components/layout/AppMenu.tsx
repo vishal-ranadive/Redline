@@ -15,6 +15,8 @@ const AppMenu: React.FC = () => {
         {
             label: 'Operations',
             items: [
+                { label: 'Franchise', icon: 'pi pi-fw pi-building', to: '/franchise' },
+                { label: 'Corporate', icon: 'pi pi-fw pi-building', to: '/corporate' },
                 { label: 'Active Incidents', icon: 'pi pi-fw pi-exclamation-triangle', to: '/incidents' },
                 { label: 'Personnel', icon: 'pi pi-fw pi-users', to: '/personnel' },
                 { label: 'Equipment', icon: 'pi pi-fw pi-wrench', to: '/equipment' },

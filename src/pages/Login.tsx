@@ -12,7 +12,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../app/hook';
 import {useState, type FormEvent } from 'react';
 import { login } from '../features/auth/authSlice';
-
+import './Login.scss'
 const LoginPage = () => {
 
   const [checked, setChecked] = useState(false);
@@ -101,7 +101,7 @@ const LoginPage = () => {
                                 toggleMask
                                 className="w-full"
                                 inputClassName="w-full p-3 p-ripple"
-                                style={{ fontSize: 16 }}
+                                style={{ fontSize: 16,  }}
                             />
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>

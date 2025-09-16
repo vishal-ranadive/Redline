@@ -30,6 +30,8 @@ import Training from './components/Training';
 import Scheduling from './components/Scheduling';
 import UserManagement from './components/Users';
 import SystemSettings from './components/SystemSettings';
+import FranchisePage from './components/Franchise/index.tsx';
+import CorporatesPage from './components/Corporates/index.tsx';
 
 
 // Theme loader
@@ -67,6 +69,9 @@ const App: React.FC = () => {
                                     <Route path="/dashboard" element={<Dashboard />} />
                                     <Route path="/incidents" element={<Incidents />} />
                                     <Route path="/personnel" element={<Personnel />} />
+                                        {/* Operations */}
+                                        <Route path="/franchise" element={<FranchisePage />} />
+                                        <Route path="/corporate" element={<CorporatesPage />} />
                                         <Route path="/equipment" element={<Equipment />} />
                                         <Route path="/stations" element={<Stations />} />
                                         <Route path="/equipment/gear" element={<GearInspections />} />
