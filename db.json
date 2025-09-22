@@ -1,4 +1,427 @@
 {
+  "role_permissions": [
+    {
+      "id": 1,
+      "roleId": 1,
+      "permissionId": 1,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 2,
+      "roleId": 1,
+      "permissionId": 2,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 3,
+      "roleId": 1,
+      "permissionId": 3,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 4,
+      "roleId": 1,
+      "permissionId": 4,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 5,
+      "roleId": 1,
+      "permissionId": 5,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 6,
+      "roleId": 1,
+      "permissionId": 6,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 7,
+      "roleId": 1,
+      "permissionId": 7,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 8,
+      "roleId": 1,
+      "permissionId": 8,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 9,
+      "roleId": 1,
+      "permissionId": 9,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 10,
+      "roleId": 1,
+      "permissionId": 10,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 11,
+      "roleId": 1,
+      "permissionId": 11,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 12,
+      "roleId": 1,
+      "permissionId": 12,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 13,
+      "roleId": 1,
+      "permissionId": 13,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 14,
+      "roleId": 2,
+      "permissionId": 1,
+      "create": false,
+      "view": true,
+      "update": false,
+      "delete": false
+    },
+    {
+      "id": 15,
+      "roleId": 2,
+      "permissionId": 2,
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    }
+  ],
+  "permissions": [
+    {
+      "id": 1,
+      "feature": "Users",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 2,
+      "feature": "Corporates",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 3,
+      "feature": "Franchises",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 4,
+      "feature": "Fire Stations",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 5,
+      "feature": "Roster (Firefighters)",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 6,
+      "feature": "Gear",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "id": 7,
+      "feature": "Gear Inspections",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 8,
+      "feature": "Repairs",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 9,
+      "feature": "Mobile Units",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 10,
+      "feature": "Leads",
+      "create": true,
+      "view": true,
+      "update": false,
+      "delete": false
+    },
+    {
+      "id": 11,
+      "feature": "Manufacturers",
+      "create": true,
+      "view": true,
+      "update": true,
+      "delete": false
+    },
+    {
+      "id": 12,
+      "feature": "Reports",
+      "create": false,
+      "view": true,
+      "update": false,
+      "delete": false
+    },
+    {
+      "id": 13,
+      "feature": "Dashboard",
+      "create": false,
+      "view": true,
+      "update": false,
+      "delete": false
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "name": "ROLE_ADMIN",
+      "description": "Administrator with full access"
+    },
+    {
+      "id": 2,
+      "name": "ROLE_CORPORATE",
+      "description": "Corporate level user"
+    },
+    {
+      "id": 3,
+      "name": "ROLE_FRANCHISE",
+      "description": "Franchise level user"
+    },
+    {
+      "id": 4,
+      "name": "ROLE_STATION",
+      "description": "Fire station level user"
+    },
+    {
+      "id": 4,
+      "name": "ROLE_INSPECTOR",
+      "description": "Fire station level user"
+    },
+    {
+      "id": 4,
+      "name": "ROLE_USER",
+      "description": "Fire station level user"
+    }
+  ],
+  "users": [
+    {
+      "id": "U001",
+      "firstName": "John",
+      "lastName": "Smith-update",
+      "email": "john.smith@redline.com",
+      "contactPhone": "555-1010",
+      "franchiseId": 4,
+      "departmentId": 101,
+      "role": "ROLE_ADMIN",
+      "permissions": [
+        "VIEW_DASHBOARD",
+        "VIEW_FRENCHIES",
+        "CREATE_USER",
+        "UPDATE_USER"
+      ],
+      "status": true,
+      "lastLogin": "2023-10-15 08:30",
+      "corporateId": 1,
+      "fireStationId": 10,
+      "password": "1234776532"
+    },
+    {
+      "id": "U002",
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "email": "jane.doe@redline.com",
+      "contactPhone": "555-2020",
+      "franchiseId": 2,
+      "departmentId": 102,
+      "role": "ROLE_CORPORATE",
+      "permissions": [
+        "VIEW_DASHBOARD",
+        "VIEW_REPORTS"
+      ],
+      "status": true,
+      "lastLogin": "2023-10-14 09:15"
+    },
+    {
+      "id": "U003",
+      "firstName": "Mike",
+      "lastName": "Johnson",
+      "email": "mike.j@firetech.com",
+      "contactPhone": "555-3030",
+      "franchiseId": 3,
+      "departmentId": 201,
+      "role": "ROLE_FRANCHISE",
+      "permissions": [
+        "VIEW_FRENCHIES",
+        "UPDATE_USER"
+      ],
+      "status": false,
+      "lastLogin": "2023-09-30 16:45"
+    },
+    {
+      "id": "U004",
+      "firstName": "Sarah",
+      "lastName": "Wilson",
+      "email": "sarah.wilson@morningpride.com",
+      "contactPhone": "555-4040",
+      "franchiseId": 4,
+      "departmentId": 202,
+      "role": "ROLE_USER",
+      "permissions": [
+        "VIEW_DASHBOARD"
+      ],
+      "status": true,
+      "lastLogin": "2023-10-12 12:00"
+    },
+    {
+      "id": "U005",
+      "firstName": "David",
+      "lastName": "Lee",
+      "email": "david.lee@redline.com",
+      "contactPhone": "555-5050",
+      "franchiseId": 1,
+      "departmentId": 103,
+      "role": "ROLE_USER",
+      "permissions": [
+        "VIEW_FRENCHIES"
+      ],
+      "status": true,
+      "lastLogin": "2023-10-11 10:30"
+    },
+    {
+      "id": "U006",
+      "firstName": "Emily",
+      "lastName": "Clark",
+      "email": "emily.clark@firetech.com",
+      "contactPhone": "555-6060",
+      "franchiseId": 5,
+      "departmentId": 301,
+      "role": "ROLE_CORPORATE",
+      "permissions": [
+        "VIEW_DASHBOARD",
+        "VIEW_REPORTS",
+        "CREATE_USER"
+      ],
+      "status": true,
+      "lastLogin": "2023-10-16 08:50"
+    },
+    {
+      "id": "U007",
+      "firstName": "Robert",
+      "lastName": "Taylor",
+      "email": "robert.taylor@morningpride.com",
+      "contactPhone": "555-7070",
+      "franchiseId": 6,
+      "departmentId": 302,
+      "role": "ROLE_FRANCHISE",
+      "permissions": [
+        "VIEW_FRENCHIES",
+        "UPDATE_USER",
+        "DELETE_USER"
+      ],
+      "status": true,
+      "lastLogin": "2023-10-13 18:05"
+    },
+    {
+      "id": "U008",
+      "firstName": "Sophia",
+      "lastName": "Martinez",
+      "email": "sophia.martinez@redline.com",
+      "contactPhone": "555-8080",
+      "franchiseId": "1f99",
+      "departmentId": 104,
+      "role": "ROLE_USER",
+      "permissions": [
+        "VIEW_DASHBOARD"
+      ],
+      "status": false,
+      "lastLogin": "2023-09-28 14:20"
+    },
+    {
+      "id": "5c39",
+      "status": true,
+      "password": "12345",
+      "corporateId": 1,
+      "franchiseId": 1,
+      "fireStationId": 2,
+      "role": "ROLE_FRANCHISE",
+      "firstName": "Vishal",
+      "lastName": "Ranadive",
+      "email": "vishal@gmail.com",
+      "contactPhone": "12347898765432",
+      "lastLogin": "2025-09-22T17:02:43.313Z"
+    }
+  ],
   "corporates": [
     {
       "id": 1,
@@ -31,7 +454,7 @@
       "zip_code": "60601"
     }
   ],
-  "franchise": [
+  "franchises": [
     {
       "id": 1,
       "corporate_id": 1,
@@ -108,6 +531,188 @@
       "city": "Los Angeles",
       "state": "CA",
       "zip_code": "90001"
+    }
+  ],
+  "fireStations": [
+    {
+      "fire_station_id": 1,
+      "frenchise_id": 1,
+      "fire_station_name": "Station Alpha",
+      "fire_station_email": "alpha@redline.com",
+      "fire_station_phone": "555-1001",
+      "address": "123 Firefighter Avenue",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10001",
+      "created_at": "2023-01-15T08:00:00.000Z",
+      "updated_at": "2023-10-20T10:30:00.000Z",
+      "longitude": "-74.0060",
+      "latitude": "40.7128"
+    },
+    {
+      "fire_station_id": 2,
+      "frenchise_id": 1,
+      "fire_station_name": "Station Bravo",
+      "fire_station_email": "bravo@redline.com",
+      "fire_station_phone": "555-1002",
+      "address": "456 Rescue Road",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10002",
+      "created_at": "2023-02-20T09:15:00.000Z",
+      "updated_at": "2023-10-19T14:20:00.000Z",
+      "longitude": "-74.0080",
+      "latitude": "40.7148"
+    },
+    {
+      "fire_station_id": 3,
+      "frenchise_id": 2,
+      "fire_station_name": "Station Charlie",
+      "fire_station_email": "charlie@redline.com",
+      "fire_station_phone": "555-2001",
+      "address": "789 Safety Street",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30301",
+      "created_at": "2023-03-10T10:30:00.000Z",
+      "updated_at": "2023-10-18T16:45:00.000Z",
+      "longitude": "-84.3880",
+      "latitude": "33.7490"
+    },
+    {
+      "fire_station_id": 4,
+      "frenchise_id": 2,
+      "fire_station_name": "Station Delta",
+      "fire_station_email": "delta@redline.com",
+      "fire_station_phone": "555-2002",
+      "address": "321 Emergency Lane",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip_code": "30302",
+      "created_at": "2023-04-05T11:45:00.000Z",
+      "updated_at": "2023-10-17T09:10:00.000Z",
+      "longitude": "-84.3900",
+      "latitude": "33.7510"
+    },
+    {
+      "fire_station_id": 5,
+      "frenchise_id": 3,
+      "fire_station_name": "Station Echo",
+      "fire_station_email": "echo@morningpride.com",
+      "fire_station_phone": "555-3001",
+      "address": "654 Blaze Boulevard",
+      "city": "Boston",
+      "state": "MA",
+      "zip_code": "02108",
+      "created_at": "2023-05-12T13:00:00.000Z",
+      "updated_at": "2023-10-16T11:25:00.000Z",
+      "longitude": "-71.0589",
+      "latitude": "42.3601"
+    },
+    {
+      "fire_station_id": 6,
+      "frenchise_id": 3,
+      "fire_station_name": "Station Foxtrot",
+      "fire_station_email": "foxtrot@morningpride.com",
+      "fire_station_phone": "555-3002",
+      "address": "987 Hydrant Highway",
+      "city": "Boston",
+      "state": "MA",
+      "zip_code": "02109",
+      "created_at": "2023-06-18T14:15:00.000Z",
+      "updated_at": "2023-10-15T13:40:00.000Z",
+      "longitude": "-71.0609",
+      "latitude": "42.3621"
+    },
+    {
+      "fire_station_id": 7,
+      "frenchise_id": 4,
+      "fire_station_name": "Station Golf",
+      "fire_station_email": "golf@morningpride.com",
+      "fire_station_phone": "555-4001",
+      "address": "147 Flame Freeway",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90001",
+      "created_at": "2023-07-22T15:30:00.000Z",
+      "updated_at": "2023-10-14T15:55:00.000Z",
+      "longitude": "-118.2437",
+      "latitude": "34.0522"
+    },
+    {
+      "fire_station_id": 8,
+      "frenchise_id": 4,
+      "fire_station_name": "Station Hotel",
+      "fire_station_email": "hotel@morningpride.com",
+      "fire_station_phone": "555-4002",
+      "address": "258 Inferno Interstate",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90002",
+      "created_at": "2023-08-25T16:45:00.000Z",
+      "updated_at": "2023-10-13T18:10:00.000Z",
+      "longitude": "-118.2457",
+      "latitude": "34.0542"
+    },
+    {
+      "fire_station_id": 9,
+      "frenchise_id": 5,
+      "fire_station_name": "Station India",
+      "fire_station_email": "india@firetech.com",
+      "fire_station_phone": "555-5001",
+      "address": "369 Spark Street",
+      "city": "Chicago",
+      "state": "IL",
+      "zip_code": "60601",
+      "created_at": "2023-09-30T17:00:00.000Z",
+      "updated_at": "2023-10-12T20:25:00.000Z",
+      "longitude": "-87.6298",
+      "latitude": "41.8781"
+    },
+    {
+      "fire_station_id": 10,
+      "frenchise_id": 5,
+      "fire_station_name": "Station Juliet",
+      "fire_station_email": "juliet@firetech.com",
+      "fire_station_phone": "555-5002",
+      "address": "741 Ember Avenue",
+      "city": "Chicago",
+      "state": "IL",
+      "zip_code": "60602",
+      "created_at": "2023-10-05T18:15:00.000Z",
+      "updated_at": "2023-10-11T22:40:00.000Z",
+      "longitude": "-87.6318",
+      "latitude": "41.8801"
+    },
+    {
+      "fire_station_id": 11,
+      "frenchise_id": 6,
+      "fire_station_name": "Station Kilo",
+      "fire_station_email": "kilo@firetech.com",
+      "fire_station_phone": "555-6001",
+      "address": "852 Heat Highway",
+      "city": "Miami",
+      "state": "FL",
+      "zip_code": "33101",
+      "created_at": "2023-10-10T19:30:00.000Z",
+      "updated_at": "2023-10-10T08:00:00.000Z",
+      "longitude": "-80.1918",
+      "latitude": "25.7617"
+    },
+    {
+      "fire_station_id": 12,
+      "frenchise_id": 6,
+      "fire_station_name": "Station Lima",
+      "fire_station_email": "lima@firetech.com",
+      "fire_station_phone": "555-6002",
+      "address": "963 Burn Boulevard",
+      "city": "Miami",
+      "state": "FL",
+      "zip_code": "33102",
+      "created_at": "2023-10-15T20:45:00.000Z",
+      "updated_at": "2023-10-09T10:15:00.000Z",
+      "longitude": "-80.1938",
+      "latitude": "25.7637"
     }
   ]
 }

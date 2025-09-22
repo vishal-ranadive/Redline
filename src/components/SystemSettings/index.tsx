@@ -108,7 +108,7 @@ const SystemSettings: React.FC = () => {
             </DataTable>
           </TabPanel>
           
-          <TabPanel header="Roles & Permissions">
+          {/* <TabPanel header="Roles & Permissions">
             <div className="grid">
               {roles.map(role => (
                 <div key={role.name} className="col-12 md:col-6 lg:col-4">
@@ -124,7 +124,34 @@ const SystemSettings: React.FC = () => {
                 </div>
               ))}
             </div>
-          </TabPanel>
+          </TabPanel> */}
+
+          <TabPanel header="Roles & Permissions">
+  <h3>Role & Permission Matrix</h3>
+  <DataTable value={roles[0].permissions}>
+    <Column field="module" header="Module" />
+    {roles.map((role) => (
+      <Column
+        key={role.name}
+        header={role.name}
+        body={(perm: Permission) => {
+          const rolePermission = role.permissions.find(
+            (p) => p.module === perm.module
+          );
+          return (
+            <InputSwitch
+              checked={rolePermission?.access || false}
+              onChange={() => {}}
+            />
+          );
+        }}
+      />
+    ))}
+  </DataTable>
+</TabPanel>
+
+
+
           
           <TabPanel header="System Preferences">
             <h3>General Settings</h3>
