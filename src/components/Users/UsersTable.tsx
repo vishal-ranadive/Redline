@@ -4,6 +4,8 @@ import { Column } from "primereact/column";
 import { Button } from "primereact/button";
 import { Tag } from "primereact/tag";
 import { Dialog } from "primereact/dialog";
+import { InputText } from "primereact/inputtext";
+import { Dropdown } from "primereact/dropdown";
 
 interface User {
   id: string;
@@ -11,9 +13,9 @@ interface User {
   lastName: string;
   email: string;
   contactPhone: string;
-  franchiseId: number;
-  corporateId: number;
-  fireStationId: number;
+  franchiseId: number | string;
+  corporateId?: number | string;
+  fireStationId?: number | string;
   role: string;
   status: boolean;
   lastLogin: string;
@@ -28,6 +30,10 @@ export default function UsersTable({ onViewUser, onEditUser }: UsersTableProps) 
   const [users, setUsers] = useState<User[]>([]);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [userDialogVisible, setUserDialogVisible] = useState(false);
+
+  // search and filter
+  const [globalFilter, setGlobalFilter] = useState("");
+  const [roleFilter, setRoleFilter] = useState<string | null>(null);
 
   useEffect(() => {
     fetchUsers();
@@ -45,43 +51,43 @@ export default function UsersTable({ onViewUser, onEditUser }: UsersTableProps) 
 
   const getRoleSeverity = (role: string) => {
     switch (role) {
-      case "ROLE_ADMIN": return "danger";
-      case "ROLE_CORPORATE": return "warning";
-      case "ROLE_FRANCHISE": return "info";
-      case "ROLE_STATION": return "success";
-      default: return null;
+      case "ROLE_ADMIN":
+        return "danger";
+      case "ROLE_CORPORATE":
+        return "warning";
+      case "ROLE_FRANCHISE":
+        return "info";
+      case "ROLE_STATION":
+        return "success";
+      default:
+        return null;
     }
   };
 
   const statusBodyTemplate = (user: User) => {
     return (
-      <Tag 
-        value={user.status ? "Active" : "Inactive"} 
-        severity={user.status ? "success" : "danger"} 
+      <Tag
+        value={user.status ? "Active" : "Inactive"}
+        severity={user.status ? "success" : "danger"}
       />
     );
   };
 
   const roleBodyTemplate = (user: User) => {
     const roleName = user.role.replace("ROLE_", "");
-    return (
-      <Tag 
-        value={roleName} 
-        severity={getRoleSeverity(user.role)} 
-      />
-    );
+    return <Tag value={roleName} severity={getRoleSeverity(user.role)} />;
   };
 
   const actionBodyTemplate = (user: User) => {
     return (
       <div className="flex gap-2">
-        <Button 
-          icon="pi pi-eye" 
+        <Button
+          icon="pi pi-eye"
           className="p-button-rounded p-button-info p-button-text"
           onClick={() => handleViewUser(user)}
         />
-        <Button 
-          icon="pi pi-pencil" 
+        <Button
+          icon="pi pi-pencil"
           className="p-button-rounded p-button-success p-button-text"
           onClick={() => onEditUser(user.id)}
         />
@@ -96,9 +102,9 @@ export default function UsersTable({ onViewUser, onEditUser }: UsersTableProps) 
 
   const userDialogFooter = (
     <div>
-      <Button 
-        label="Edit User" 
-        icon="pi pi-pencil" 
+      <Button
+        label="Edit User"
+        icon="pi pi-pencil"
         onClick={() => {
           if (selectedUser) {
             onEditUser(selectedUser.id);
@@ -109,11 +115,53 @@ export default function UsersTable({ onViewUser, onEditUser }: UsersTableProps) 
     </div>
   );
 
+  // filter + search
+  const filteredUsers = users.filter((u) => {
+    const matchesSearch =
+      u.firstName.toLowerCase().includes(globalFilter.toLowerCase()) ||
+      u.lastName.toLowerCase().includes(globalFilter.toLowerCase()) ||
+      u.email.toLowerCase().includes(globalFilter.toLowerCase());
+
+    const matchesRole = roleFilter ? u.role === roleFilter : true;
+
+    return matchesSearch && matchesRole;
+  });
+
+  const roleOptions = [
+    { label: "All Roles", value: null },
+    { label: "Admin", value: "ROLE_ADMIN" },
+    { label: "Corporate", value: "ROLE_CORPORATE" },
+    { label: "Franchise", value: "ROLE_FRANCHISE" },
+    { label: "Station", value: "ROLE_STATION" },
+    { label: "User", value: "ROLE_USER" },
+  ];
+
   return (
     <>
-      <DataTable 
-        value={users} 
-        paginator 
+      {/* Search + Filter UI */}
+      <div className="flex justify-content-between items-center mb-3">
+        <span className="p-input-icon-left">
+          <i className="pi pi-search" />
+          <InputText
+            value={globalFilter}
+            onChange={(e) => setGlobalFilter(e.target.value)}
+            placeholder="Search by name or email"
+          />
+        </span>
+        <Dropdown
+          value={roleFilter}
+          options={roleOptions}
+          onChange={(e) => setRoleFilter(e.value)}
+          placeholder="Filter by Role"
+          className="w-48"
+          showClear
+        />
+      </div>
+
+      {/* DataTable */}
+      <DataTable
+        value={filteredUsers}
+        paginator
         rows={10}
         stripedRows
         showGridlines
@@ -121,47 +169,60 @@ export default function UsersTable({ onViewUser, onEditUser }: UsersTableProps) 
         emptyMessage="No users found."
       >
         <Column field="id" header="ID" sortable />
-        <Column 
-          header="Name" 
+        <Column
+          header="Name"
           body={(user: User) => `${user.firstName} ${user.lastName}`}
-          sortable 
+          sortable
           sortField="firstName"
         />
         <Column field="email" header="Email" sortable />
         <Column field="contactPhone" header="Phone" />
         <Column field="role" header="Role" body={roleBodyTemplate} sortable />
         <Column field="status" header="Status" body={statusBodyTemplate} sortable />
-        <Column 
-          header="Last Login" 
+        <Column
+          header="Last Login"
           body={(user: User) => new Date(user.lastLogin).toLocaleDateString()}
-          sortable 
+          sortable
         />
         <Column header="Actions" body={actionBodyTemplate} />
       </DataTable>
 
-      <Dialog 
-        visible={userDialogVisible} 
-        style={{ width: '500px', padding:".5rem" }}
+      {/* User Detail Dialog */}
+      <Dialog
+        visible={userDialogVisible}
+        style={{ width: "500px", padding: ".5rem" }}
         header="User Details"
-        modal 
+        modal
         footer={userDialogFooter}
         onHide={() => setUserDialogVisible(false)}
       >
         {selectedUser && (
           <div className="grid grid-cols-2 gap-3 ">
-            <div><strong>ID:</strong> {selectedUser.id}</div>
-            <div><strong>Name:</strong> {selectedUser.firstName} {selectedUser.lastName}</div>
-            <div><strong>Email:</strong> {selectedUser.email}</div>
-            <div><strong>Phone:</strong> {selectedUser.contactPhone}</div>
-            <div><strong>Role:</strong> {selectedUser.role.replace("ROLE_", "")}</div>
-            <div><strong>Status:</strong> {selectedUser.status ? "Active" : "Inactive"}</div>
-            <div><strong>Last Login:</strong> {new Date(selectedUser.lastLogin).toLocaleString()}</div>
+            <div>
+              <strong>ID:</strong> {selectedUser.id}
+            </div>
+            <div>
+              <strong>Name:</strong> {selectedUser.firstName} {selectedUser.lastName}
+            </div>
+            <div>
+              <strong>Email:</strong> {selectedUser.email}
+            </div>
+            <div>
+              <strong>Phone:</strong> {selectedUser.contactPhone}
+            </div>
+            <div>
+              <strong>Role:</strong> {selectedUser.role.replace("ROLE_", "")}
+            </div>
+            <div>
+              <strong>Status:</strong> {selectedUser.status ? "Active" : "Inactive"}
+            </div>
+            <div>
+              <strong>Last Login:</strong>{" "}
+              {new Date(selectedUser.lastLogin).toLocaleString()}
+            </div>
           </div>
         )}
       </Dialog>
-
-
-      
     </>
   );
 }

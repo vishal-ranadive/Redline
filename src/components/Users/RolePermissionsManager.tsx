@@ -8,7 +8,7 @@ import { Card } from "primereact/card";
 import { InputText } from "primereact/inputtext";
 
 interface Permission {
-  id: number;
+  id: string;
   feature: string;
   create: boolean;
   view: boolean;
@@ -17,15 +17,15 @@ interface Permission {
 }
 
 interface Role {
-  id: number;
+  id: string;
   name: string;
   description: string;
 }
 
 interface RolePermission {
-  id: number;
-  roleId: number;
-  permissionId: number;
+  id: string;
+  roleId: string;
+  permissionId: string;
   create: boolean;
   view: boolean;
   update: boolean;
@@ -33,7 +33,7 @@ interface RolePermission {
 }
 
 interface PermissionWithRole extends Permission {
-  rolePermissionId?: number;
+  rolePermissionId?: string;
   hasPermission?: boolean;
   createAllowed?: boolean;
   viewAllowed?: boolean;
@@ -45,9 +45,11 @@ export default function RolePermissionsManager() {
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [roles, setRoles] = useState<Role[]>([]);
   const [rolePermissions, setRolePermissions] = useState<RolePermission[]>([]);
-  const [selectedRole, setSelectedRole] = useState<number>(1);
+  const [selectedRole, setSelectedRole] = useState<string>("1");
   const [filteredPermissions, setFilteredPermissions] = useState<PermissionWithRole[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchData();
@@ -61,6 +63,7 @@ export default function RolePermissionsManager() {
 
   const fetchData = async () => {
     try {
+        setLoading(true);
       const [permissionsRes, rolesRes, rolePermissionsRes] = await Promise.all([
         fetch("http://localhost:4000/permissions"),
         fetch("http://localhost:4000/roles"),
@@ -71,100 +74,208 @@ export default function RolePermissionsManager() {
       const rolesData = await rolesRes.json();
       const rolePermissionsData = await rolePermissionsRes.json();
 
+      console.log("Fetched permissions:", permissionsData);
+      console.log("Fetched roles:", rolesData);
+      console.log("Fetched role permissions:", rolePermissionsData);
+
       setPermissions(permissionsData);
       setRoles(rolesData);
       setRolePermissions(rolePermissionsData);
     } catch (error) {
       console.error("Error fetching data:", error);
-    }
+    }finally {
+    setLoading(false);
+  }
   };
 
-  const mergePermissionsWithRole = () => {
-    const merged = permissions.map(permission => {
-      const rolePermission = rolePermissions.find(
-        rp => rp.roleId === selectedRole && rp.permissionId === permission.id
-      );
+const mergePermissionsWithRole = () => {
+  console.log("=== DEBUG: mergePermissionsWithRole ===");
+  console.log("Selected role:", selectedRole);
+  console.log("Permissions:", permissions);
+  // console.log("Role permissions:", rolePermissions);
 
-      if (rolePermission) {
-        return {
-          ...permission,
-          rolePermissionId: rolePermission.id,
-          hasPermission: true,
-          createAllowed: rolePermission.create,
-          viewAllowed: rolePermission.view,
-          updateAllowed: rolePermission.update,
-          deleteAllowed: rolePermission.delete
-        };
-      }
+  const merged = permissions.map(permission => {
+    const rolePermission = rolePermissions.find(
+      rp => rp.roleId === selectedRole && rp.permissionId === permission.id
+    );
 
+    console.log(`Permission ${permission.id} (${permission.feature}):`, {
+      permissionId: permission.id,
+      roleId: selectedRole,
+      foundRolePermission: rolePermission
+    });
+
+    if (rolePermission) {
       return {
         ...permission,
-        hasPermission: false,
-        createAllowed: false,
-        viewAllowed: false,
-        updateAllowed: false,
-        deleteAllowed: false
+        rolePermissionId: rolePermission.id,
+        hasPermission: true,
+        createAllowed: rolePermission.create,
+        viewAllowed: rolePermission.view,
+        updateAllowed: rolePermission.update,
+        deleteAllowed: rolePermission.delete
       };
-    });
-
-    // Filter by search term
-    const filtered = merged.filter(permission =>
-      permission.feature.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
-    setFilteredPermissions(filtered);
-  };
-
-  const handlePermissionToggle = (permissionId: number, hasPermission: boolean) => {
-    if (hasPermission) {
-      // Remove permission
-      const updatedRolePermissions = rolePermissions.filter(
-        rp => !(rp.roleId === selectedRole && rp.permissionId === permissionId)
-      );
-      setRolePermissions(updatedRolePermissions);
-    } else {
-      // Add permission with default values
-      const newRolePermission: RolePermission = {
-        id: Math.max(...rolePermissions.map(rp => rp.id), 0) + 1,
-        roleId: selectedRole,
-        permissionId: permissionId,
-        create: false,
-        view: true, // Default to view access
-        update: false,
-        delete: false
-      };
-      setRolePermissions([...rolePermissions, newRolePermission]);
     }
-  };
 
-  const handlePermissionFieldChange = (permissionId: number, field: string, value: boolean) => {
-    const updatedRolePermissions = rolePermissions.map(rp => {
-      if (rp.roleId === selectedRole && rp.permissionId === permissionId) {
-        return { ...rp, [field]: value };
-      }
-      return rp;
-    });
+    return {
+      ...permission,
+      hasPermission: false,
+      createAllowed: false,
+      viewAllowed: false,
+      updateAllowed: false,
+      deleteAllowed: false
+    };
+  });
 
-    // If permission doesn't exist, create it first
-    const existingPermission = rolePermissions.find(
-      rp => rp.roleId === selectedRole && rp.permissionId === permissionId
+  // Filter by search term
+  const filtered = merged.filter(permission =>
+    permission.feature.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  console.log("Final filtered permissions:", filtered);
+  setFilteredPermissions(filtered);
+};
+
+
+// const mergePermissionsWithRole = () => {
+//   console.log("Testing with hardcoded data");
+  
+//   // Create test data to see if checkboxes work at all
+//   const testPermissions: PermissionWithRole[] = [
+//     {
+//       id: "1",
+//       feature: "Test Users",
+//       create: true,
+//       view: true,
+//       update: true,
+//       delete: true,
+//       hasPermission: true,
+//       createAllowed: true,
+//       viewAllowed: true,
+//       updateAllowed: false,
+//       deleteAllowed: false
+//     },
+//     {
+//       id: "2", 
+//       feature: "Test Corporates",
+//       create: true,
+//       view: true,
+//       update: true,
+//       delete: false,
+//       hasPermission: false,
+//       createAllowed: false,
+//       viewAllowed: false,
+//       updateAllowed: false,
+//       deleteAllowed: false
+//     }
+//   ];
+  
+//   setFilteredPermissions(testPermissions);
+// };
+
+
+
+// const handlePermissionToggle = (permissionId: string, hasPermission: boolean) => {
+//   if (hasPermission) {
+//     const updatedRolePermissions = rolePermissions.filter(
+//       rp => !(rp.roleId === selectedRole && rp.permissionId === permissionId)
+//     );
+//     setRolePermissions(updatedRolePermissions);
+//   } else {
+//     const newRolePermission: RolePermission = {
+//       id: (Math.max(...rolePermissions.map(rp => parseInt(rp.id)), 0) + 1).toString(), // Convert to string
+//       roleId: selectedRole,
+//       permissionId: permissionId,
+//       create: false,
+//       view: true,
+//       update: false,
+//       delete: false
+//     };
+//     setRolePermissions([...rolePermissions, newRolePermission]);
+//   }
+// };
+
+
+
+const handlePermissionToggle = (permissionId: string, hasPermission: boolean) => {
+  console.log("Toggle permission:", permissionId, "hasPermission:", hasPermission);
+  
+  if (hasPermission) {
+    const updatedRolePermissions = rolePermissions.filter(
+      rp => !(rp.roleId === selectedRole && rp.permissionId === permissionId)
     );
+    setRolePermissions(updatedRolePermissions);
+  } else {
+    // Safe ID generation
+    const safeParseInt = (str: string): number => {
+      const num = parseInt(str, 10);
+      return isNaN(num) ? 0 : num;
+    };
+    
+    const maxId = rolePermissions.length > 0 
+      ? Math.max(...rolePermissions.map(rp => safeParseInt(rp.id)))
+      : 0;
+    
+    const newRolePermission: RolePermission = {
+      id: (maxId + 1).toString(),
+      roleId: selectedRole,
+      permissionId: permissionId,
+      create: false,
+      view: true,
+      update: false,
+      delete: false
+    };
+    console.log("Adding new role permission:", newRolePermission);
+    setRolePermissions([...rolePermissions, newRolePermission]);
+  }
+};
 
-    if (!existingPermission) {
-      const newRolePermission: RolePermission = {
-        id: Math.max(...rolePermissions.map(rp => rp.id), 0) + 1,
-        roleId: selectedRole,
-        permissionId: permissionId,
-        create: field === 'create' ? value : false,
-        view: field === 'view' ? value : true, // Default view to true if creating new
-        update: field === 'update' ? value : false,
-        delete: field === 'delete' ? value : false
-      };
-      setRolePermissions([...rolePermissions, newRolePermission]);
-    } else {
-      setRolePermissions(updatedRolePermissions);
-    }
+const handlePermissionFieldChange = (permissionId: string, field: string, value: boolean) => {
+  console.log("Field change:", permissionId, field, value);
+  
+  // Safe ID generation function
+  const safeParseInt = (str: string): number => {
+    const num = parseInt(str, 10);
+    return isNaN(num) ? 0 : num;
   };
+
+  const updatedRolePermissions = rolePermissions.map(rp => {
+    if (rp.roleId === selectedRole && rp.permissionId === permissionId) {
+      return { ...rp, [field]: value };
+    }
+    return rp;
+  });
+
+  // If permission doesn't exist, create it first
+  const existingPermission = rolePermissions.find(
+    rp => rp.roleId === selectedRole && rp.permissionId === permissionId
+  );
+
+  if (!existingPermission) {
+    const maxId = rolePermissions.length > 0 
+      ? Math.max(...rolePermissions.map(rp => safeParseInt(rp.id)))
+      : 0;
+    
+    const newRolePermission: RolePermission = {
+      id: (maxId + 1).toString(),
+      roleId: selectedRole,
+      permissionId: permissionId,
+      create: field === 'create' ? value : false,
+      view: field === 'view' ? value : true,
+      update: field === 'update' ? value : false,
+      delete: field === 'delete' ? value : false
+    };
+    console.log("Creating new permission:", newRolePermission);
+    setRolePermissions([...rolePermissions, newRolePermission]);
+  } else {
+    setRolePermissions(updatedRolePermissions);
+  }
+};
+
+
+
+
+
 
   const savePermissions = async () => {
     try {
@@ -213,6 +324,24 @@ export default function RolePermissionsManager() {
   }));
 
   const selectedRoleData = roles.find(role => role.id === selectedRole);
+
+
+  useEffect(() => {
+  // Only merge if we have all the data
+  if (selectedRole && permissions.length > 0) {
+    mergePermissionsWithRole();
+  }
+}, [selectedRole, permissions, rolePermissions, searchTerm]);
+
+
+
+if (loading) {
+  return (
+    <div className="flex justify-content-center align-items-center" style={{ height: '50vh' }}>
+      <div>Loading permissions data...</div>
+    </div>
+  );
+}
 
   return (
     <div>

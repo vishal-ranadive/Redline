@@ -4,6 +4,7 @@ import { Dropdown } from "primereact/dropdown";
 import { Button } from "primereact/button";
 import { Checkbox } from "primereact/checkbox";
 import { Message } from "primereact/message";
+import { Card } from "primereact/card";
 
 interface User {
   id: string;
@@ -85,7 +86,6 @@ export default function UserForm({ userId, onSave, onCancel }: UserFormProps) {
         }))
       );
 
-      // Updated for fireStations structure
       setFireStations(
         stationsData.map((s: any) => ({
           label: s.fire_station_name,
@@ -143,159 +143,250 @@ export default function UserForm({ userId, onSave, onCancel }: UserFormProps) {
   };
 
   return (
-    <div className="p-fluid">
-      <h2>{userId ? "Edit User" : "Add New User"}</h2>
+    <div className="">
+      <Card className="shadow-2">
+        <div className="flex align-items-center justify-content-between mb-4">
+          <h2 className="text-2xl font-bold m-0">
+            {userId ? "Edit User" : "Add New User"}
+          </h2>
+        </div>
 
-      {!userId && (
-        <Message
-          severity="info"
-          text="Default password will be set to '12345'. User can change it after first login."
-          className="mb-3"
-        />
-      )}
+        {!userId && (
+          <Message
+            severity="info"
+            text="Default password will be set to '12345'. User can change it after first login."
+            className="mb-4 w-full"
+          />
+        )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="field">
-            <label htmlFor="firstName">First Name *</label>
-            <InputText
-              id="firstName"
-              value={user.firstName || ""}
-              onChange={(e) => handleInputChange("firstName", e.target.value)}
-              required
-            />
+        <form onSubmit={handleSubmit}>
+          {/* Personal Information Section */}
+          <div className="mb-5">
+            <h3 className="text-lg font-semibold mb-3 border-bottom-1 surface-border pb-2">
+              👤 Personal Information
+            </h3>
+            <div className="grid">
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="firstName" className="font-medium block mb-2">
+                    First Name *
+                  </label>
+                  <InputText
+                    id="firstName"
+                    value={user.firstName || ""}
+                    onChange={(e) => handleInputChange("firstName", e.target.value)}
+                    required
+                    className="w-full"
+                    placeholder="Enter first name"
+                  />
+                </div>
+              </div>
+
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="lastName" className="font-medium block mb-2">
+                    Last Name *
+                  </label>
+                  <InputText
+                    id="lastName"
+                    value={user.lastName || ""}
+                    onChange={(e) => handleInputChange("lastName", e.target.value)}
+                    required
+                    className="w-full"
+                    placeholder="Enter last name"
+                  />
+                </div>
+              </div>
+
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="email" className="font-medium block mb-2">
+                    Email *
+                  </label>
+                  <InputText
+                    id="email"
+                    type="email"
+                    value={user.email || ""}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    required
+                    className="w-full"
+                    placeholder="Enter email address"
+                  />
+                </div>
+              </div>
+
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="contactPhone" className="font-medium block mb-2">
+                    Phone Number
+                  </label>
+                  <InputText
+                    id="contactPhone"
+                    value={user.contactPhone || ""}
+                    onChange={(e) => handleInputChange("contactPhone", e.target.value)}
+                    className="w-full"
+                    placeholder="Enter phone number"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="field">
-            <label htmlFor="lastName">Last Name *</label>
-            <InputText
-              id="lastName"
-              value={user.lastName || ""}
-              onChange={(e) => handleInputChange("lastName", e.target.value)}
-              required
-            />
+          {/* Role & Organization Section */}
+          <div className="mb-5">
+            <h3 className="text-lg font-semibold mb-3 border-bottom-1 surface-border pb-2">
+              🏢 Role & Organization
+            </h3>
+            <div className="grid">
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="role" className="font-medium block mb-2">
+                    Role *
+                  </label>
+                  <Dropdown
+                    id="role"
+                    value={user.role}
+                    options={roles}
+                    onChange={(e) => handleInputChange("role", e.value)}
+                    placeholder="Select a role"
+                    className="w-full"
+                    required
+                    filter
+                    filterBy="label"
+                  />
+                </div>
+              </div>
+
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="corporateId" className="font-medium block mb-2">
+                    Corporate
+                  </label>
+                  <Dropdown
+                    id="corporateId"
+                    value={user.corporateId}
+                    options={corporates}
+                    onChange={(e) => handleInputChange("corporateId", e.value)}
+                    placeholder="Select corporate"
+                    className="w-full"
+                    filter
+                    filterBy="label"
+                  />
+                </div>
+              </div>
+
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="franchiseId" className="font-medium block mb-2">
+                    Franchise
+                  </label>
+                  <Dropdown
+                    id="franchiseId"
+                    value={user.franchiseId}
+                    options={franchises}
+                    onChange={(e) => handleInputChange("franchiseId", e.value)}
+                    placeholder="Select franchise"
+                    className="w-full"
+                    filter
+                    filterBy="label"
+                  />
+                </div>
+              </div>
+
+              <div className="col-12 md:col-3">
+                <div className="field">
+                  <label htmlFor="fireStationId" className="font-medium block mb-2">
+                    Fire Station
+                  </label>
+                  <Dropdown
+                    id="fireStationId"
+                    value={user.fireStationId}
+                    options={fireStations}
+                    onChange={(e) => handleInputChange("fireStationId", e.value)}
+                    placeholder="Select fire station"
+                    className="w-full"
+                    filter
+                    filterBy="label"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="field">
-            <label htmlFor="email">Email *</label>
-            <InputText
-              id="email"
-              type="email"
-              value={user.email || ""}
-              onChange={(e) => handleInputChange("email", e.target.value)}
-              required
-            />
+          {/* Security Section */}
+          <div className="mb-5">
+            <h3 className="text-lg font-semibold mb-3 border-bottom-1 surface-border pb-2">
+              🔒 Security Settings
+            </h3>
+            <div className="grid">
+              {userId && (
+                <div className="col-12 md:col-8">
+                  <div className="field">
+                    <label htmlFor="password" className="font-medium block mb-2">
+                      Change Password
+                    </label>
+                    <InputText
+                      id="password"
+                      type="password"
+                      value={user.password || ""}
+                      onChange={(e) => handleInputChange("password", e.target.value)}
+                      className="w-full"
+                      placeholder="Leave blank to keep current password"
+                    />
+                    <small className="text-500">Leave empty to maintain current password</small>
+                  </div>
+                </div>
+              )}
+              
+              <div className="col-12 md:col-4">
+                <div className="field flex align-items-center mt-3">
+                  <Checkbox
+                    inputId="status"
+                    checked={user.status || false}
+                    onChange={(e) => handleInputChange("status", e.checked)}
+                    className="mr-2"
+                  />
+                  <label htmlFor="status" className="font-medium">
+                    Active User Account
+                  </label>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="field">
-            <label htmlFor="contactPhone">Phone</label>
-            <InputText
-              id="contactPhone"
-              value={user.contactPhone || ""}
-              onChange={(e) =>
-                handleInputChange("contactPhone", e.target.value)
-              }
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="role">Role *</label>
-            <Dropdown
-              id="role"
-              value={user.role}
-              options={roles}
-              onChange={(e) => handleInputChange("role", e.value)}
-              placeholder="Select a role"
-              className="w-full"
-              required
-              filter
-              filterBy="label"
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="corporateId">Corporate</label>
-            <Dropdown
-              id="corporateId"
-              value={user.corporateId}
-              options={corporates}
-              onChange={(e) => handleInputChange("corporateId", e.value)}
-              placeholder="Select corporate"
-              className="w-full"
-              filter
-              filterBy="label"
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="franchiseId">Franchise</label>
-            <Dropdown
-              id="franchiseId"
-              value={user.franchiseId}
-              options={franchises}
-              onChange={(e) => handleInputChange("franchiseId", e.value)}
-              placeholder="Select franchise"
-              className="w-full"
-              filter
-              filterBy="label"
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="fireStationId">Fire Station</label>
-            <Dropdown
-              id="fireStationId"
-              value={user.fireStationId}
-              options={fireStations}
-              onChange={(e) => handleInputChange("fireStationId", e.value)}
-              placeholder="Select fire station"
-              className="w-full"
-              filter
-              filterBy="label"
-            />
-          </div>
-
-          {userId && (
-            <div className="field">
-              <label htmlFor="password">Password</label>
-              <InputText
-                id="password"
-                type="password"
-                value={user.password || ""}
-                onChange={(e) => handleInputChange("password", e.target.value)}
-                placeholder="Leave blank to keep current password"
+          {/* Action Buttons */}
+          <div className="grid pt-3 border-top-1 surface-border">
+            <div className="col-12 md:col-6 flex order-2 md:order-1 justify-content-start md:justify-content-start">
+              <Button
+                type="button"
+                label="Cancel"
+                icon="pi pi-times"
+                className="p-button-outlined p-button-secondary"
+                onClick={onCancel}
+                disabled={isLoading}
               />
             </div>
-          )}
-        </div>
-
-        <div className="field-checkbox mt-3">
-          <Checkbox
-            inputId="status"
-            checked={user.status || false}
-            onChange={(e) => handleInputChange("status", e.checked)}
-          />
-          <label htmlFor="status" className="ml-2">
-            Active User
-          </label>
-        </div>
-
-        <div className="flex justify-end gap-2 mt-4">
-          <Button
-            type="button"
-            label="Cancel"
-            icon="pi pi-times"
-            className="p-button-outlined"
-            onClick={onCancel}
-          />
-          <Button
-            type="submit"
-            label={userId ? "Update User" : "Create User"}
-            icon="pi pi-check"
-            loading={isLoading}
-          />
-        </div>
-      </form>
+            
+            <div className="col-12 md:col-6 flex order-1 md:order-2 justify-content-end gap-2">
+              <Button
+                type="button"
+                label="Reset Form"
+                icon="pi pi-refresh"
+                className="p-button-outlined p-button-help"
+                onClick={() => setUser({ status: true, password: "12345" })}
+                disabled={isLoading}
+              />
+              <Button
+                type="submit"
+                label={userId ? "Update User" : "Create User"}
+                icon="pi pi-check"
+                loading={isLoading}
+                className="min-w-10rem"
+              />
+            </div>
+          </div>
+        </form>
+      </Card>
     </div>
   );
 }
